@@ -1,0 +1,46 @@
+{
+  "name": "openfox-laya",
+  "version": "0.1.0",
+  "description": "Laya decision engine for OpenFox: typed choice/score/yes-no decisions over any text, exposed as an agent tool, a workflow step type, chat actions and a sub-agent",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "type": "module",
+  "files": [
+    "dist",
+    "README.md",
+    "AGENTS.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit"
+  },
+  "openfox": {
+    "apiVersion": 2,
+    "displayName": "Laya",
+    "description": "Non-autoregressive decision engine. Typed choice, score and yes/no decisions over any text, with calibrated probabilities and an honest abstain.",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 18c2.5 0 3.5-8 6-8s2.5 5 4.5 5S16 6 18.5 6 21 12 21 12\"/><circle cx=\"3\" cy=\"18\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"18.5\" cy=\"6\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/></svg>",
+    "entry": "./dist/index.js",
+    "capabilities": [
+      "providers",
+      "tools",
+      "workflows",
+      "workflowSteps",
+      "settings",
+      "ui",
+      "rpc",
+      "notifications"
+    ],
+    "timeoutMs": 180000
+  },
+  "peerDependencies": {
+    "openfox": ">=2.0.140 <3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.15",
+    "tsup": "^8.4.0",
+    "typescript": "^5.7.3",
+    "vitest": "^3.2.4"
+  },
+  "license": "MIT"
+}
